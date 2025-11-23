@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YMCA Lost & Found</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary: #1a4fa0;
+            --secondary: #ff6b00;
+            --accent: #00a651;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a4fa0 0%, #0d2d6e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .doodle-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%231a4fa0' fill-rule='evenodd'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d2d6e 100%);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .college-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .college-logo {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 12px;
+            padding: 5px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .college-text {
+            text-align: left;
+        }
+        
+        .college-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .college-location {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .main-menu {
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .menu-btn {
+            padding: 22px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .found-btn {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .lost-btn {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .menu-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .form-container, .items-container {
+            padding: 30px;
+            display: none;
+        }
+        
+        .back-btn {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #495057;
+        }
+        
+        h2 {
+            margin-bottom: 25px;
+            color: var(--primary);
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .image-upload {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: border 0.3s;
+        }
+        
+        .image-upload:hover {
+            border-color: var(--primary);
+        }
+        
+        .image-upload i {
+            font-size: 2.5rem;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+        
+        .image-preview {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .submit-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background: #008e47;
+        }
+        
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .item-card {
+            border: 1px solid #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            background: white;
+        }
+        
+        .item-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .item-image {
+            height: 180px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .no-image {
+            color: #adb5bd;
+            font-size: 3rem;
+        }
+        
+        .item-details {
+            padding: 20px;
+        }
+        
+        .item-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        
+        .item-location, .item-contact {
+            font-size: 0.95rem;
+            color: #6c757d;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .item-description {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            color: #495057;
+        }
+        
+        .no-items {
+            text-align: center;
+            padding: 50px;
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        
+        .no-items i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+            color: #dee2e6;
+        }
+        
+        .map-section {
+            margin-top: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .map-title {
+            background: var(--primary);
+            color: white;
+            padding: 12px 15px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .map-container {
+            height: 300px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .menu-buttons {
+                gap: 20px;
+            }
+            
+            .menu-btn {
+                padding: 18px;
+                font-size: 1.2rem;
+            }
+            
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .college-brand {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .college-text {
+                text-align: center;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="doodle-bg"></div>
+        
+        <header>
+            <div class="college-brand">
+                <div class="college-logo">JCB UST YMCA</div>
+                <div class="college-text">
+                    <div class="college-name">J.C. Bose University of Science and Technology</div>
+                    <div class="college-location">YMCA, Faridabad, Haryana</div>
+                </div>
+            </div>
+            <h1>Campus Lost & Found</h1>
+            <p>Connecting lost items with their owners at YMCA Faridabad</p>
+        </header>
+        
+        <div class="main-menu" id="mainMenu">
+            <h2>What would you like to do?</h2>
+            <div class="menu-buttons">
+                <button class="menu-btn found-btn" onclick="showFoundForm()">
+                    <span>Found Something</span>
+                </button>
+                <button class="menu-btn lost-btn" onclick="showLostItems()">
+                    <span>Lost Something</span>
+                </button>
+            </div>
+            
+            <div class="map-section">
+                <div class="map-title">YMCA Faridabad Campus Map</div>
+                <div class="map-container">
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">🗺️</div>
+                        <div>Campus Map Integration</div>
+                        <div style="font-size: 0.9rem; margin-top: 10px;">(In a full implementation, this would show the YMCA campus map)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-container" id="foundForm">
+            <button class="back-btn" onclick="showMainMenu()">← Back to Main Menu</button>
+            <h2>Report Found Item</h2>
+            <form id="itemForm">
+                <div class="form-group">
+                    <label for="itemName">What is the item?</label>
+                    <input type="text" id="itemName" placeholder="e.g., AirPods, Water Bottle, Keys, ID Card" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="itemDescription">Description</label>
+                    <textarea id="itemDescription" placeholder="Provide more details about the item (color, brand, distinguishing features)..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="itemLocation">Where did you find it?</label>
+                    <select id="itemLocation" required>
+                        <option value="">Select location on campus</option>
+                        <option value="Playground">Playground</option>
+                        <option value="Admin Block">Admin Block</option>
+                        <option value="VC Residence">VC Residence</option>
+                        <option value="Library">Library</option>
+                        <option value="Electronic Engineering Department">Electronic Engineering Department</option>
+                        <option value="Park">Park</option>
+                        <option value="Electrical Department">Electrical Department</option>
+                        <option value="Civil Engineering Department">Civil Engineering Department</option>
+                        <option value="Nehru Hall">Nehru Hall</option>
+                        <option value="Zakir Hussain Hall">Zakir Hussain Hall</option>
+                        <option value="Canteen">Canteen</option>
+                        <option value="Science Block">Science Block</option>
+                        <option value="Maintenance Department">Maintenance Department</option>
+                        <option value="Lecture Hall">Lecture Hall</option>
+                        <option value="Girls Hostel">Girls Hostel</option>
+                        <option value="Boys Hostel">Boys Hostel</option>
+                        <option value="Parking Lot">Parking Lot</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="itemImage">Upload Image of Item</label>
+                    <div class="image-upload" onclick="document.getElementById('fileInput').click()">
+                        <i>📷</i>
+                        <div>Click to upload an image</div>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                        <img id="imagePreview" class="image-preview" alt="Image preview">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="finderName">Your Name</label>
+                    <input type="text" id="finderName" placeholder="Your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="finderContact">Your Contact</label>
+                    <input type="text" id="finderContact" placeholder="Phone number or email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="finderDept">Your Department</label>
+                    <input type="text" id="finderDept" placeholder="e.g., Computer Science, Electrical Engineering" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit Found Item</button>
+            </form>
+        </div>
+        
+        <div class="items-container" id="lostItems">
+            <button class="back-btn" onclick="showMainMenu()">← Back to Main Menu</button>
+            <h2>Recently Found Items</h2>
+            <div class="items-grid" id="itemsGrid">
+                <!-- Items will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize with empty array or load from localStorage
+        let foundItems = JSON.parse(localStorage.getItem('ymcaFoundItems')) || [];
+        
+        // Image handling
+        let selectedImage = null;
+        
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    selectedImage = e.target.result;
+                    const preview = document.getElementById('imagePreview');
+                    preview.src = selectedImage;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Show main menu
+        function showMainMenu() {
+            document.getElementById('mainMenu').style.display = 'block';
+            document.getElementById('foundForm').style.display = 'none';
+            document.getElementById('lostItems').style.display = 'none';
+        }
+        
+        // Show found item form
+        function showFoundForm() {
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('foundForm').style.display = 'block';
+            document.getElementById('lostItems').style.display = 'none';
+            // Reset form
+            document.getElementById('itemForm').reset();
+            document.getElementById('imagePreview').style.display = 'none';
+            selectedImage = null;
+        }
+        
+        // Show lost items
+        function showLostItems() {
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('foundForm').style.display = 'none';
+            document.getElementById('lostItems').style.display = 'block';
+            
+            displayItems();
+        }
+        
+        // Display items in the grid
+        function displayItems() {
+            const itemsGrid = document.getElementById('itemsGrid');
+            
+            if(foundItems.length === 0) {
+                itemsGrid.innerHTML = `
+                    <div class="no-items">
+                        <i>🔍</i>
+                        <div>No items found yet.</div>
+                        <div>Be the first to report a found item!</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            itemsGrid.innerHTML = '';
+            
+            foundItems.forEach(item => {
+                const itemCard = document.createElement('div');
+                itemCard.className = 'item-card';
+                
+                itemCard.innerHTML = `
+                    <div class="item-image">
+                        ${item.image ? 
+                            `<img src="${item.image}" alt="${item.name}">` : 
+                            `<div class="no-image">📦</div>`
+                        }
+                    </div>
+                    <div class="item-details">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-location">📍 ${item.location}</div>
+                        <div class="item-contact">👤 ${item.finderName} (${item.finderDept})</div>
+                        <div class="item-contact">📞 ${item.finderContact}</div>
+                        <div class="item-description">${item.description}</div>
+                    </div>
+                `;
+                
+                itemsGrid.appendChild(itemCard);
+            });
+        }
+        
+        // Handle form submission
+        document.getElementById('itemForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newItem = {
+                id: foundItems.length > 0 ? Math.max(...foundItems.map(item => item.id)) + 1 : 1,
+                name: document.getElementById('itemName').value,
+                description: document.getElementById('itemDescription').value,
+                location: document.getElementById('itemLocation').value,
+                image: selectedImage,
+                finderName: document.getElementById('finderName').value,
+                finderContact: document.getElementById('finderContact').value,
+                finderDept: document.getElementById('finderDept').value,
+                date: new Date().toLocaleDateString('en-IN')
+            };
+            
+            foundItems.unshift(newItem); // Add to beginning of array
+            localStorage.setItem('ymcaFoundItems', JSON.stringify(foundItems));
+            
+            // Reset form
+            document.getElementById('itemForm').reset();
+            document.getElementById('imagePreview').style.display = 'none';
+            selectedImage = null;
+            
+            // Show success message
+            alert('Item reported successfully! Thank you for helping the YMCA community.');
+            
+            // Go back to main menu
+            showMainMenu();
+        });
+        
+        // Initialize the app
+        showMainMenu();
+    </script>
+</body>
+</html>
